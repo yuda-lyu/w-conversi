@@ -8,8 +8,24 @@ An operator for socket.io in nodejs and browser.
 [![npm download](https://img.shields.io/npm/dm/w-conversi.svg)](https://npmjs.org/package/w-conversi) 
 [![jsdelivr download](https://img.shields.io/jsdelivr/npm/hm/w-conversi.svg)](https://www.jsdelivr.com/package/npm/w-conversi)
 
-## Documentation
-To view documentation or get support, visit [docs](https://yuda-lyu.github.io/w-conversi/WConversiServer.html).
+## 定位
+以socket.io提供前後端函數執行、廣播與交付之通訊器
+
+## 何時用 / 不適用
+- 適用:瀏覽器或Node.js前端呼叫Node.js伺服端函數,並接收伺服端廣播
+- 適用:網路環境可能擋WebSocket,需要socket.io之長輪詢退路
+- 不適用:只需原生WebSocket請用`w-converws`;一次性HTTP請求或大檔上傳下載請用`w-converhp`
+- 不適用:只需把伺服端函數映射到前端呼叫,可用`w-comor-socketio`
+
+## API 一覽
+<!-- wpt:api:start files=WConversiServer.mjs,WConversiClient.mjs -->
+
+| 名稱 | 參數 | 說明 |
+| --- | --- | --- |
+| WConversiServer | [opt], [opt.port], [opt.pathPolling], [opt.strSplitLength] | 建立SocketIO伺服器 |
+| WConversiClient | opt, [opt.url], [opt.token], [opt.strSplitLength], [opt.ioSettings] | 建立SocketIO使用者(Node.js與Browser)端物件 |
+
+<!-- wpt:api:end -->
 
 ## Parts
 `w-conversi` includes 2 parts: 
@@ -216,3 +232,32 @@ wo.on('broadcast', function(data) {
 // client web: deliver prog=100
 // client web: execute: add=3
 ```
+
+## 用法
+
+伺服端與Node.js用戶端寫在同一支程式(取自`srv.mjs`與`scla.mjs`之精簡).Node.js用戶端請匯入`src`版:`dist`之用戶端為瀏覽器版,於Node.js無法連線.
+
+```alias
+import WConversiServer from 'w-conversi/src/WConversiServer.mjs'
+import WConversiClient from 'w-conversi/src/WConversiClient.mjs'
+
+//伺服端
+let wos = new WConversiServer({ port: 8080 })
+wos.on('execute', (func, input, callback) => {
+    if (func === 'add') {
+        callback(input.p1 + input.p2)
+    }
+})
+
+//用戶端
+let woc = new WConversiClient({ url: 'http://localhost:8080', token: '*' })
+woc.on('openOnce', async () => {
+    let r = await woc.execute('add', { p1: 1, p2: 2 })
+    console.log(r)
+    // => 3
+    process.exit(0) //示範用: 伺服端物件未提供停止方法
+})
+```
+
+## Documentation
+To view documentation or get support, visit [docs](https://yuda-lyu.github.io/w-conversi/WConversiServer.html).

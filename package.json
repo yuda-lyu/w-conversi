@@ -1,16 +1,17 @@
 {
   "name": "w-conversi",
-  "version": "1.0.93",
+  "version": "1.0.94",
+  "description": "以socket.io提供前後端函數執行、廣播與交付之通訊器",
   "main": "dist/w-conversi-server.umd.js",
   "dependencies": {
     "@hapi/hapi": "^21.4.14",
     "@hapi/inert": "^7.1.3",
     "socket.io": "^4.8.4",
     "socket.io-client": "^4.8.4",
-    "wsemi": "^1.9.106"
+    "wsemi": "^1.9.107"
   },
   "devDependencies": {
-    "w-package-tools": "^1.1.36"
+    "w-package-tools": "^1.1.37"
   },
   "scripts": {
     "test": "mocha --parallel \"test/*.test.mjs\" --timeout 180000",
@@ -27,7 +28,11 @@
     "websocket",
     "socket.io",
     "nodejs",
-    "browser"
+    "browser",
+    "rpc",
+    "廣播",
+    "即時通訊",
+    "broadcast"
   ],
   "author": "yuda-lyu(semisphere)",
   "license": "MIT"
