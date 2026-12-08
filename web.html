@@ -7,71 +7,51 @@
 
         <script nomodule src="https://cdn.jsdelivr.net/npm/@babel/polyfill/dist/polyfill.min.js"></script>
 
-        <script src="https://yuda-lyu.github.io/wsemi/dist/wsemi.umd.js"></script>
-        
         <script src="dist/w-conversi-client.umd.js"></script>
 
         <script src="https://yuda-lyu.github.io/w-consolelog/dist/w-consolelog.umd.js"></script>
         <script>
             console.log = window['w-consolelog']
         </script>
-        
+
         <script>
 
-            //使用本機瀏覽會因為跨域無法瀏覽, 會出現錯誤訊息: from origin 'null' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
-            //記得由瀏覽器瀏覽: http://localhost:8080/web.html
+            //由 node srv.mjs 啟動示範伺服器後, 以瀏覽器開啟: http://127.0.0.1:8080/web.html
 
-            //opt
-            let opt = {
-                url: 'http://localhost:8080',
-                token: '*',
-            }
-
-            //new
-            let WConversiClient=window['w-conversi-client']
-            let wo = new WConversiClient(opt)
-
-            wo.on('open', function() {
-                console.log('client web: open')
+            let WConversiClient = window['w-conversi-client']
+            let wo = new WConversiClient({
+                url: 'http://127.0.0.1:8080',
+                getToken: function() {
+                    return 'demo-token'
+                },
             })
-            wo.on('openOnce', function() {
-                console.log('client web: openOnce')
 
-                //execute
-                wo.execute('add', { p1: 1, p2: 2 },
-                    function (prog) {
-                        console.log('client web: execute prog=', prog)
-                    })
-                    .then(function(r) {
-                        console.log('client web: execute: add=', r)
-                    })
+            wo.on('connOpen', function() {
+                console.log('client web: connOpen')
+            })
+            wo.on('connClose', function(reason) {
+                console.log('client web: connClose', reason)
+            })
+            wo.on('connReconnect', function() {
+                console.log('client web: connReconnect')
+            })
+            wo.on('error', function(msg) {
+                console.log('client web: error', msg)
+            })
+            wo.on('serverPush', function(data, ctx) {
+                console.log('client web: serverPush', ctx.mode, data)
+            })
 
-                //broadcast
-                wo.broadcast('client web: broadcast hi', function (prog) {
-                    console.log('client web: broadcast prog=', prog)
+            wo.execute('add', { p1: 1, p2: 2 }, function(o) {
+                console.log('client web: execute progress', o.m, o.prog)
+            })
+                .then(function(r) {
+                    console.log('client web: execute add=', r)
+                    return wo.push('client web: push hi', null, { mode: 'broadcast' })
                 })
-
-                //deliver
-                wo.deliver('client web: deliver: hi', function (prog) {
-                    console.log('client web: deliver prog=', prog)
+                .catch(function(err) {
+                    console.log('client web: failed', err)
                 })
-
-            })
-            wo.on('close', function() {
-                console.log('client web: close')
-            })
-            wo.on('error', function(err) {
-                console.log('client web: error', err)
-            })
-            wo.on('reconn', function() {
-                console.log('client web: reconn')
-            })
-            wo.on('broadcast', function(data) {
-                console.log('client web: broadcast', data)
-            })
-            // wo.on('deliver', function(data) { //伺服器目前無法針對client直接deliver
-            //     console.log('client web: deliver=', data)
-            // })
 
         </script>
 
