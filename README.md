@@ -238,5 +238,8 @@ await wos.stop()
 - `opt.serverHapi`給了而非Hapi伺服器即同步拋錯;Hapi伺服器之`listener`須為`http.Server`或`https.Server`(以`http2`為listener者不支援).
 - 前後端須同時升級;混用時之行為見上段.
 
+### 入口不再有 default 匯出
+`w-conversi/src/WConversiCore.mjs`只有具名匯出;以原始碼路徑取用整組者改`import * as WConversiCore from 'w-conversi/src/WConversiCore.mjs'`.`WConversiServer`、`WConversiClient`之入口不變.
+
 ## Documentation
 To view documentation or get support, visit [docs](https://yuda-lyu.github.io/w-conversi/WConversiServer.html).

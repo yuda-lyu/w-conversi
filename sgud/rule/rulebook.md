@@ -93,11 +93,11 @@
 - **判準**:已套=所有使用者事件經此二函數;未套=任何以 `emit` 或 `listeners()` 直接呼叫使用者監聽者之處.
 - **測試**:`test/unit-guard.test.mjs`(內部結構之單一與陣列形、前綴、退回 `listeners()`、once 於呼叫前移除、Promise 之 reject 被吞)、`test/api-edge.test.mjs`(`once` 與 `this`,經真 socket).
 
-## R12 建置入口之匯出(`src/WConversiServer.mjs`、`src/WConversiClient.mjs`)
+## R12 建置入口之匯出(`src/WConversiServer.mjs`、`src/WConversiClient.mjs`、`src/WConversiCore.mjs`)
 
-- **規則**:兩個建構子入口模組**只有 `default` 匯出**;供測試之 `parseOpt` 掛為預設匯出之靜態屬性.理由:`toolg/gDistRollup.mjs` 以 `src/W*.mjs` 各為一個建置入口,入口另有具名匯出時,UMD 之 `module.exports`(瀏覽器為全域值)是 `{ default, … }` 物件而非建構子,`package.json` 之 `main` 與瀏覽器用法 `new window['w-conversi-client'](…)` 即拋錯;測試以 `src/` 引用故不會發現.`WConversiCore.mjs` 之介面即具名匯出,不在此限.
-- **盤點**:`git grep -n "^export" -- src/WConversiServer.mjs src/WConversiClient.mjs` → 各恰一行 `export default`.
-- **測試**:`test/unit-entry.test.mjs`.
+- **規則**:`toolg/gDistRollup.mjs` 以 `src/W*.mjs` 各為一個建置入口,每個入口之匯出只用一種形式(對應 w-package-tools R29:`umd`／`iife`／`cjs`／`amd` 之入口同時有 default 與具名匯出即建置失敗).兩個建構子入口模組**只有 `default` 匯出**,供測試之 `parseOpt` 掛為預設匯出之靜態屬性;理由:入口另有具名匯出時,UMD 之 `module.exports`(瀏覽器為全域值)是 `{ default, … }` 物件而非建構子,`package.json` 之 `main` 與瀏覽器用法 `new window['w-conversi-client'](…)` 即拋錯;測試以 `src/` 引用故不會發現.函數組入口 `WConversiCore.mjs` **只有具名匯出、無 `default`**(不另組聚合物件;整組以 `import * as` 取用).
+- **盤點**:`git grep -n "^export" -- src/WConversiServer.mjs src/WConversiClient.mjs` → 各恰一行 `export default`;`git grep -n "export default" -- src/WConversiCore.mjs` → 0 筆.
+- **測試**:`test/unit-entry.test.mjs`、`test/unit-assembler.test.mjs`(整組之成員恰為具名匯出).
 
 ## 破壞性變更紀錄
 

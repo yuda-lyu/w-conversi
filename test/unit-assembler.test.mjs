@@ -1,7 +1,8 @@
 import assert from 'assert'
 import v8 from 'v8'
 import vm from 'vm'
-import WConversiCore, {
+import * as WConversiCore from '../src/WConversiCore.mjs'
+import {
     PROTOCOL_VERSION, RE_ID, MIN_CHUNK_BYTES, ENVELOPE_TYPES, encodeEnvelope, decodeEnvelope, splitBytes, maxChunks, createAssembler, sendChunks, ACK_CODES, authSecrets, toU8
 } from '../src/WConversiCore.mjs'
 import createFakeTimer from './tools/fakeTimer.mjs'
@@ -421,7 +422,7 @@ describe('unit-assembler', function() {
             assert.deepStrictEqual(authSecrets(undefined), [])
         })
 
-        it('預設匯出之成員與具名匯出一致', function() {
+        it('整組(import * as)之成員恰為上列具名匯出(13 個), 無 default', function() {
             let named = { PROTOCOL_VERSION, RE_ID, MIN_CHUNK_BYTES, ENVELOPE_TYPES, ACK_CODES, authSecrets, toU8, encodeEnvelope, decodeEnvelope, splitBytes, maxChunks, createAssembler, sendChunks }
             assert.deepStrictEqual(Object.keys(WConversiCore).sort(), Object.keys(named).sort())
             for (let k of Object.keys(named)) {

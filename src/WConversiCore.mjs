@@ -614,23 +614,6 @@ function authSecrets(authorization) {
 }
 
 
-let WConversiCore = {
-    PROTOCOL_VERSION,
-    RE_ID,
-    MIN_CHUNK_BYTES,
-    ENVELOPE_TYPES,
-    ACK_CODES,
-    authSecrets,
-    toU8,
-    encodeEnvelope,
-    decodeEnvelope,
-    splitBytes,
-    maxChunks,
-    createAssembler,
-    sendChunks,
-}
-
-
 export {
     PROTOCOL_VERSION,
     RE_ID,
@@ -646,4 +629,3 @@ export {
     createAssembler,
     sendChunks
 }
-export default WConversiCore

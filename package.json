@@ -1,6 +1,6 @@
 {
   "name": "w-conversi",
-  "version": "1.0.95",
+  "version": "1.0.96",
   "description": "以socket.io提供前後端函數執行、廣播與交付之通訊器",
   "main": "dist/w-conversi-server.umd.js",
   "dependencies": {

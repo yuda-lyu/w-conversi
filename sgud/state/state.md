@@ -17,10 +17,10 @@
 | opt 讀取(getOptReader)、診斷(getDiag/maskDiagErr)、`onTrace` | 完成 | R8 | `test/api-opt.test.mjs`、`api-diag.test.mjs` |
 | 斷線之落定碼(在途一律 `disconnected`;`disconnected by server` 只於 `error` 事件與伺服器主動斷線後之新呼叫) | 完成 | R3 | `test/api-connection.test.mjs`、`api-lifecycle`、`api-edge` |
 | `serverHapi` 嚴格判定(`http`/`https` listener＋Hapi 方法) | 完成 | R8 | `test/api-lifecycle.test.mjs` |
-| 建置入口只有 `default` 匯出(UMD 即建構子) | 完成;建置到暫存夾驗過伺服端與用戶端 UMD | R12 | `test/unit-entry.test.mjs` |
+| 建置入口匯出形式單一:Server／Client 只有 `default`(UMD 即建構子),Core 只有具名匯出(無 `default`) | 完成;建置到暫存夾驗過伺服端、用戶端與 Core 之 UMD(Core 於 2026-12-08 移除 `default`) | R12 | `test/unit-entry.test.mjs`、`unit-assembler` |
 | README(定位、Breaking changes、Upgrade Notes、身分驗證責任、失敗通道、值之往返、傳輸實測)、JSDoc、`srv.mjs`/`scla.mjs`/`web.html` | 完成;readme-lint 通過;示範檔未實跑 | — | — |
 
-測試:16 檔 244 案(含既有佔位 `test/all.test.mjs`);`npm test`(平行)與 `--no-parallel` 皆全綠(2026-12-08,收尾修正後).機械變異(mutcheck):實作輪抽樣 Core 200(候選 640)、封包守門與監聽者 20(候選 130)、伺服器與用戶端 20(候選 2370),存活者皆已補案或判等價,未抽之候選未跑;收尾修正輪針對本輪改動行(用戶端斷線落定碼、`isHapiServer`、兩端 `parseOpt` 靜態屬性)27 個全跑,殺 26、1 個等價(`isHapiServer` 之 `catch` 清空:呼叫端只認回傳恰為 `true`).
+測試:16 檔 245 案(含既有佔位 `test/all.test.mjs`);`npm test`(平行)全綠(2026-12-08,Core 移除 `default` 後);`--no-parallel` 之 244 案全綠為移除前之結果(同日收尾修正後).機械變異(mutcheck):實作輪抽樣 Core 200(候選 640)、封包守門與監聽者 20(候選 130)、伺服器與用戶端 20(候選 2370),存活者皆已補案或判等價,未抽之候選未跑;收尾修正輪針對本輪改動行(用戶端斷線落定碼、`isHapiServer`、兩端 `parseOpt` 靜態屬性)27 個全跑,殺 26、1 個等價(`isHapiServer` 之 `catch` 清空:呼叫端只認回傳恰為 `true`).
 
 ## 對外介面(協定 2)
 
